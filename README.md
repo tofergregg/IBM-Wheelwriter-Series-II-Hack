@@ -1,5 +1,7 @@
 # Wheelwriter Series II Hack
 
+[![Watch the video](https://img.youtube.com/vi/RtRyDacl7ms/hqdefault.jpg)](https://youtu.be/RtRyDacl7ms)
+
 This project provides a replacement for the IBM printer option card in IBM/Lexmark Wheelwriter
 Series II typewriters. An RP2350 board sits on the typewriter's internal 8088
 option bus, serves its own option ROM to the typewriter, and lets a computer
