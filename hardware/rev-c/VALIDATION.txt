@@ -1,0 +1,31 @@
+WHEELWRITER INTERFACE REV C - FINAL VALIDATION
+2026-12-15
+
+PASS: schematic ERC0 errors /0 warnings.
+PASS: full PCB DRC0 violations /0 unconnected items /0 schematic parity issues.
+PASS: all336 assigned pads match the circuit manifest across65 footprints.
+PASS: J1/J2 retained mappings; J3/J4 removed; positions and defaults audited.
+PASS:349 plated drill hits match the source within0.00051mm export rounding.
+PASS: top/bottom mask flashes match source; stencil167 openings match source.
+PASS: two copper layers only;90x116mm outline and4mm plated mount retained.
+
+Validation engine: KiCad CLI10.0.8. Delivered schematic/PCB/library files use
+KiCad8 formats; the converted board was reopened and checked by that CLI.
+A separate KiCad8 executable was not available for a version8 runtime check.
+
+Routing checks are not waived. Project DRC exclusions are empty. The ERC
+configuration retains the original custom-symbol checks/settings; see the
+ERC report for its ignored informational checks. Hardware timing, USB
+transients, supply-current headroom and cable continuity need real hardware.
+
+Track minimum0.15mm; clearance minimum0.15mm; power preferred0.5mm;
+via0.6/0.3mm; copper-to-edge minimum0.5mm; hole clearance minimum0.25mm.
+Use standard1oz copper on a two-layer1.6mm board.
+Source layout and manufacturing exports are hashed in SHA256SUMS.txt.
+
+R10 fitted0ohms RC1206JR-070RL; R13/R16 remain100ohms.
+2026-12-15: DRV1 merged into IRQ5_N; J6 pins5/6 joined by a short trace.
+No IRQ shunt required. Row silkscreen and PCB upload ZIP updated.
+ERC and full DRC rerun: zero violations, unconnected or parity issues.
+Stencil apertures, component placement and drills unchanged.
+See reports/IRQ-hardwire-audit.txt.

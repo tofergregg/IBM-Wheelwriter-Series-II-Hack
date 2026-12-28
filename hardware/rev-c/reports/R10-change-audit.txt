@@ -1,0 +1,6 @@
+PASS - R10 CONFIGURATION CHECK, 2026-12-15
+R10 fitted0ohms, Yageo RC1206JR-070RL; original1206 footprint retained.
+R13/R16 remain100ohms CRCW1206100RFKEAHP.
+Five fitted0ohm links and two100ohm drain resistors in purchase BOM.
+IRQ5_N is now hardwired to R10; see IRQ-hardwire-audit.txt for the
+current connectivity and updated manufacturing-file validation.

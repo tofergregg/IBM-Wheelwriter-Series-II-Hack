@@ -1,0 +1,14 @@
+PASS - IRQ HARDWIRE AUDIT, 2026-12-15
+IRQ5_N/DRV1 merged under canonical name IRQ5_N.
+J1 physical contact15 (typewriter JP1-8), J6 pins5/6 and R10 pin1 share IRQ5_N.
+Q1 drain -> R10 fitted0ohms -> IRQ5_N; no J6 shunt needed.
+R13/R16 remain100ohms; component positions/pad geometry/drills unchanged.
+Every prior track/via retained with equivalent net identity after the merge.
+Exactly one new trace: J6 pad5 to pad6,2.54mm long,0.25mm wide,front copper.
+The bridge is present in the exported front-copper Gerber.
+IRQ5_N = D1 (hardwired) on silkscreen, with a wrapped label beside the row.
+Nine other spare lines remain patchable; IRQ can be isolated by removing R10.
+ERC0 errors/0 warnings; DRC0 violations/0 unconnected/0 schematic parity.
+Stencil paste Gerber and drill file byte-identical to previous delivery.
+Default stencil167 openings still match the final board exactly.
+IRQ shunt removed from BOM and both Mouser CSVs; purchase-only BOM14 lines.

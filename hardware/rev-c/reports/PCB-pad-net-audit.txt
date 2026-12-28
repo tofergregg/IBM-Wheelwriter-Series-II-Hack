@@ -1,0 +1,2 @@
+PASS: all 336 assigned numbered PCB pads match the schematic source manifest across 65 footprints.
+Full routing and schematic parity are checked separately in DRC.json.

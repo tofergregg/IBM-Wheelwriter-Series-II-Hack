@@ -1,0 +1,33 @@
+References,Quantity,Value,Footprint,Manufacturer,MPN,Assembly,Notes,Source
+"J1, J2",2,39-53-2224,Library:Molex_39532224_22P,Molex,39-53-2224,Fit,,https://www.molex.com/en-us/products/part-detail/39532224
+U1,1,RP2350B-Plus-W,Library:Waveshare_RP2350B_Plus_W_Socket,Waveshare,RP2350B-Plus-W,Fit,,https://www.waveshare.com/wiki/RP2350B-Plus-W
+U2,1,SN74LVC4245ADW,Package_SO:SOIC-24W_7.5x15.4mm_P1.27mm,Texas Instruments,SN74LVC4245ADW,Fit,,https://www.ti.com/lit/ds/symlink/sn74lvc4245a.pdf
+"U3, U4, U5",3,SN74LVC245ADW,Package_SO:SOIC-20W_7.5x12.8mm_P1.27mm,Texas Instruments,SN74LVC245ADW,Fit,,https://www.ti.com/lit/ds/symlink/sn74lvc245a.pdf
+J5,1,ANALYZER 26 SIGNALS / 8 GND,Connector_PinHeader_2.54mm:PinHeader_2x17_P2.54mm_Vertical,Samtec,TSW-117-07-G-D,Fit,,
+D1,1,SS14,Diode_SMD:D_SMA,Vishay,SS14-E3/61T,Fit,,
+"R1, R2, R7",3,10k,Resistor_SMD:R_1206_3216Metric,Yageo,RC1206FR-0710KL,Fit,,
+"C1, C2, C3, C4, C5, C8",6,100nF,Capacitor_SMD:C_1206_3216Metric,KEMET,C1206C104K3RACTU,Fit,,https://search.kemet.com/download/specsheet/C1206C104K3RACTU
+"C6, C7",2,10uF 16V,Capacitor_SMD:C_1206_3216Metric,KEMET,C1206C106K4PACTU,Fit,,https://search.kemet.com/download/specsheet/C1206C106K4PACTU
+H1,1,4mm PLATED / CHASSIS,Library:MountingHole_4mm_Chassis,PCB,N/A,Fit,Fabricated PCB feature; no part to buy,
+J6,1,SPARE PATCH / IRQ HARDWIRED,Connector_PinHeader_2.54mm:PinHeader_2x10_P2.54mm_Vertical,Samtec,TSW-110-07-G-D,Fit,"IRQ5_N = D1 (hardwired), pins5/6 are probe points; no IRQ shunt",
+J7,1,UNDERSIDE WIRES (PROPOSED),Connector_PinHeader_2.54mm:PinHeader_1x12_P2.54mm_Vertical,Samtec,TSW-112-07-G-S,Fit,,
+"R3, R4, R5, R6, R10",5,0R,Resistor_SMD:R_1206_3216Metric,Yageo,RC1206JR-070RL,Fit,R10 fitted0ohms hardwires Q1 to IRQ5_N; R13/R16 remain100ohms,
+C9,1,33pF C0G DNP,Capacitor_SMD:C_1206_3216Metric,KEMET,C1206C330J5GACTU,DNP,,
+U6,1,SN74LVC1G17DBVR DNP,Package_TO_SOT_SMD:SOT-23-5,Texas Instruments,SN74LVC1G17DBVR,DNP,,https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf
+C10,1,100nF DNP,Capacitor_SMD:C_1206_3216Metric,KEMET,C1206C104K3RACTU,DNP,,
+"Q1, Q2, Q3",3,AO3400A,Package_TO_SOT_SMD:SOT-23,Alpha & Omega Semiconductor,AO3400A,Fit,,https://www.aosmd.com/sites/default/files/res/datasheets/AO3400A.pdf
+"R8, R11, R14",3,150R,Resistor_SMD:R_1206_3216Metric,Yageo,RC1206FR-07150RL,Fit,,
+"R9, R12, R15, R17, R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28",15,100k,Resistor_SMD:R_1206_3216Metric,Yageo,RC1206FR-07100KL,Fit,,
+"R13, R16",2,100R,Resistor_SMD:R_1206_3216Metric,Vishay,CRCW1206100RFKEAHP,Fit,,
+R29,1,0R,Resistor_SMD:R_1206_3216Metric,Yageo,RC1206JR-070RL,DNP,,
+TP9,1,GND USB LOOP,Library:GroundLoop_Wire_P3mm,User-supplied wire,Formed tinned copper wire 0.5mm,Fit,,
+D2,1,SMAJ6.0A TVS DNP,Diode_SMD:D_SMA,Bourns,SMAJ6.0A,DNP,,https://www.bourns.com/data/global/pdfs/smaj.pdf
+TP1,1,DIR,TestPoint:TestPoint_Pad_D3.0mm,PCB,N/A,Fit,Fabricated PCB feature; no part to buy,
+TP2,1,OE_N,TestPoint:TestPoint_Pad_D3.0mm,PCB,N/A,Fit,Fabricated PCB feature; no part to buy,
+TP3,1,ALE 5V,TestPoint:TestPoint_Pad_D3.0mm,PCB,N/A,Fit,Fabricated PCB feature; no part to buy,
+TP4,1,WR_N 5V,TestPoint:TestPoint_Pad_D3.0mm,PCB,N/A,Fit,Fabricated PCB feature; no part to buy,
+TP5,1,IO_M 5V,TestPoint:TestPoint_Pad_D3.0mm,PCB,N/A,Fit,Fabricated PCB feature; no part to buy,
+"TP6, TP7",2,GND POST,Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical,Samtec,TSW-101-07-G-S,Fit,,
+TP8,1,+5V BUS,TestPoint:TestPoint_Pad_D3.0mm,PCB,N/A,Fit,Fabricated PCB feature; no part to buy,
+U1 sockets,2,1x20 female 2.54mm,U1 edge rows,Samtec,SSW-120-01-G-S,Fit,8.51mm nominal socket body,https://www.samtec.com/products/ssw-120-01-g-s
+U1 male headers,2,1x20 male 2.54mm,On module,Samtec,TSW-120-07-G-S,Fit,Existing stock if stack height matches,https://www.samtec.com/products/tsw-120-07-g-s

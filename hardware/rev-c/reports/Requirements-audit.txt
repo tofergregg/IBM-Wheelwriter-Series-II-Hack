@@ -1,0 +1,12 @@
+REQUIREMENTS / NET MANIFEST AUDIT - PASS
+All 44 FFC contacts follow physical c -> typewriter pin23-c.
+Nine spare nets attach only to their main FFC and J6. IRQ5_N also reaches R10/Q1.
+All Rev B MCU edge-header and U2/U3 mappings remain identical.
+U4 changes only ALE/IO_M/WR_N input net names after their series networks.
+U5 senses S1-S8 on A1-A8, with S7=GPIO35 and S8=GPIO43.
+J6 pins5/6 are hardwired IRQ5_N probe points, column3. No IRQ shunt.
+J5 carries exactly26 signals and8 grounds; no more than4 successive signals.
+J7 carries GPIO26-35, GPIO43 and GND only.
+All R/C footprints1206; U2-U5 wideSOIC, 1.27mm lead pitch.
+90x116mm bounding box fits original97x148mm with retained mount alignment.
+This checks design data; it does not replace routing DRC or physical tests.

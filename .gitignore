@@ -1,0 +1,28 @@
+# Firmware builds
+firmware/rp2350/build/
+firmware/rp2350/build-*/
+firmware/module8088/*.raw
+firmware/module8088/*.lst
+*.uf2
+dump/
+ww.log
+
+# Mac app builds
+software/mac/WheelwriterWriter/.build/
+*.app
+
+# Fonts and ROMs you supply yourself (licensed / copyrighted)
+software/mac/WheelwriterWriter/Script 12 Pitch/
+software/mac/WheelwriterWriter/Fonts/
+printer_option*.bin
+
+# KiCad local files
+*.kicad_prl
+*.lck
+.history/
+*-backups/
+fp-info-cache
+
+# Misc
+.DS_Store
+__pycache__/

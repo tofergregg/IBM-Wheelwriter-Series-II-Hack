@@ -1,0 +1,8 @@
+User correction, after the updated December14 prompt:
+
+Viewed from the top, J1 (JP1) must be on the RIGHT and J2 (JP2) on the LEFT
+of the short edge, as on Rev B, so the typewriter cables do not cross.
+Move paired J3/J4 to match. Keep each connector's contact numbering and
+signal assignment exactly as they are; only connector locations change.
+Reroute, rerun DRC, update silkscreen and connector map, and confirm the
+new positions and unchanged contact-to-signal tables in the design note.

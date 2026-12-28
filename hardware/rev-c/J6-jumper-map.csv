@@ -1,0 +1,11 @@
+Column,Bus pin,Bus net,Function pin,Function net,Function,Default shunt
+1,1,ALE2,2,S8,S8,Open
+2,3,JP1_7,4,S2,S2,Open
+3,5,IRQ5_N,6,IRQ5_N,D1 (hardwired),Not needed - hardwired
+4,7,JP1_9,8,S3,S3,Open
+5,9,JP1_10,10,DRV2,D2,Open
+6,11,RESET_N,12,S1,S1,Open
+7,13,JP1_22,14,S4,S4,Open
+8,15,JP2_1,16,DRV3,D3,Open
+9,17,JP2_3,18,S5,S5,Open
+10,19,JP2_5,20,S6,S6,Open

@@ -1,0 +1,14 @@
+PASS - FINAL EXPORT AUDIT
+Two copper layers only;90x116mm outline;4mm plated H1 unchanged.
+J1 RIGHT / J2 LEFT; all44 contact assignments unchanged. J3/J4 absent.
+65 footprints; all336 assigned pad nets checked separately.
+All U1 module/socket lands1.7mm, drills1mm; centers/pitch unchanged.
+349 plated drill hits match every source via and component hole
+within0.00051mm export rounding. No nonplated holes are required.
+Top and bottom solder-mask flashes match source mask openings exactly.
+Default stencil:167 apertures, exact source pad positions; no PTH openings.
+All180 optional/all-part paste locations remain defined in editable PCB.
+Default stencil omits U6,C9,C10,D2,R29 (DNP).
+PCB/stencil outline Gerbers are identical.
+Gerber layer roles verified:2copper,2mask,frontlegend,profile.
+DRC0 / unconnected0 / schematic parity0; no waived routing errors.

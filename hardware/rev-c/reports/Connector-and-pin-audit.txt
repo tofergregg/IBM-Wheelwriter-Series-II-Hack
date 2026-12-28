@@ -1,0 +1,15 @@
+PASS - FINAL CONNECTOR / REQUIREMENTS AUDIT
+J1/JP1 RIGHT at(52.65,111.8)mm; J2/JP2 LEFT at(7.65,111.8)mm.
+Both rotations0deg; cable openings face the bottom short edge.
+All44 contact assignments unchanged from pre-swap source.
+J3/J4 absent from PCB, schematic and BOM manifest by user authorization.
+All retained component origins unchanged; mounting hole unchanged.
+U1 module/socket pad diameter1.7mm;1mm drills and all pin centers retained.
+Nine spare nets connect only their main FFC and J6 until jumpered.
+IRQ5_N also connects directly to R10; J6 pins5/6 are hardwired.
+Tested MCU edge-header/U2 assignments retained exactly.
+All R/C1206; U2-U5 wide SOIC.
+Both connector silkscreen labels checked at their actual new positions.
+336 assigned physical pad nets match the source manifest (separate audit).
+Full DRC0, connectivity0, schematic parity0; no DRC exclusions.
+65 footprints; 194 through vias.

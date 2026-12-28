@@ -1,0 +1,18 @@
+REV C FINAL CONFIGURATION
+- Corrected JP1/JP2 supply and same-side cable contact mapping.
+- J1/JP1 right, J2/JP2 left at the bottom short edge.
+- J3/J4 omitted under user authorization; no stacking pass-through.
+- Completed TWO-layer routing,90x116mm, original mount position retained.
+- All44 retained connector assignments and tested MCU mapping unchanged.
+- Wide SOIC bus ICs;1206 resistors/capacitors.
+- J6 spare-line patch,3 open-drain drivers,U5 sense inputs,J7 underside wires.
+- Larger analyzer header with8 grounds, probe points and USB ground loop.
+- Strobe damping options and fitted100k strobe pull-downs.
+- Plated isolated CHASSIS ring with R29 ground link DNP; TVS footprint DNP.
+- U1 socket lands standardized1.7mm with unchanged1mm drills/centers.
+- Full routing/ERC/DRC and manufacturing exports checked; see VALIDATION.txt.
+- R10 IRQ drain link changed to fitted0ohms (RC1206JR-070RL); R13/R16
+  remain100ohms. Footprint/routing/stencil unchanged. ERC/DRC rerun.
+- IRQ5_N hardwired to Q1 through R10=0ohms; DRV1 merged into IRQ5_N.
+  J6 pins5/6 retain probe access; IRQ shunt removed from default BOM.
+  Added one short copper bridge and updated row silkscreen/manufacturing ZIP.
