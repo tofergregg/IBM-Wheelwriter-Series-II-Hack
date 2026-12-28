@@ -1,12 +1,12 @@
-# Wheelwriter Interface
+# Wheelwriter Series II Hack
 
-A replacement for the IBM printer option card in IBM/Lexmark Wheelwriter
+This project provides a replacement for the IBM printer option card in IBM/Lexmark Wheelwriter
 Series II typewriters. An RP2350 board sits on the typewriter's internal 8088
 option bus, serves its own option ROM to the typewriter, and lets a computer
 drive the typewriter over USB: print text and images with exact
 microspacing, and capture what is typed on the keyboard.
 
-Tested on a Wheelwriter 30 Series II and a Wheelwriter 1500.
+I have tested the card on a Wheelwriter 30 Series II and a Wheelwriter 1500, and it should work with other Series II and Series 1000 models.
 
 ```
 hardware/rev-c/     KiCad project, BOM and fabrication files for the Rev C board
@@ -31,7 +31,7 @@ docs/               reverse-engineering notes and the Rev B bring-up report
   the typewriter's own INT 6Bh print engine and INT 4Ah keyboard services).
 - **Dump the typewriter's memory** (1 MB address space) for reverse engineering.
 
-## How it works, briefly
+## How it works
 
 The typewriter's boot code scans the option bus window at `0x80000` for an
 option-ROM module. The board answers those bus reads from RAM, so the 8088
@@ -45,7 +45,7 @@ PIO state machines and DMA. See `firmware/README.md` and `docs/`.
 ## Getting started
 
 1. Build a Rev C board (`hardware/rev-c/README.md`). Note its open issue: the
-   cable connectors are about 1 cm out of position.
+   cable connectors are about 1 cm out of position. If you end up with the 7in (178mm) cables from the BOM, they will work fine, though you will want to tape them down so the print head does not hit them on the way past.
 2. Build and flash the firmware (`firmware/README.md`).
 3. Plug the board into the typewriter's option connectors with same-side
    (Type A) 22-way 1.25 mm flat cables, switch on, and print:
