@@ -72,5 +72,5 @@ vendor material mentioned above, none of which is included.
 
 ## Status
 
-Working, and in daily use on the developer's machines, but young. Expect
-rough edges. Issues and pull requests are welcome.
+This works, but it still a relatively new project. I welcome issues and pull requests, but can't guarantee I will look at them quickly.
+
