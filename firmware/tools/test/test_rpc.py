@@ -151,3 +151,13 @@ assert key_through(0x001B, [0x1B, 0x01, 0x1B, 0x09] + [0xFF] * 4) == 0x001B     
 assert key_through(0x0081, [0x1B, 0x1C] + [0xFF] * 6) == 0x0081                   # same key, not Code
 assert key_through(0x2081, [0x81, 0x1C] + [0xFF] * 6) == 0x2000                   # AH ignored
 print('PASS: hotkeys swallowed in full duplex; other keys pass')
+
+# Bit 1 of 7E70 (USB keyboard mode): every Code combination is swallowed,
+# other keys still pass.
+mu.mem_write(0x80000 + 0x7E70, b'\x02')
+assert key_through(0x001B, blank) == 0x2000
+assert key_through(0x0081, blank) == 0x0081
+assert key_through(0x2040, blank) == 0x2040
+mu.mem_write(0x80000 + 0x7E70, b'\x00')
+assert key_through(0x001B, blank) == 0x001B
+print('PASS: Code combinations swallowed in USB keyboard mode')

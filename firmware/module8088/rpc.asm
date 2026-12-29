@@ -29,7 +29,9 @@
 ; (AX=2000h), so the typewriter does not act on it. Keys listed in the hotkey
 ; table at 8000:7E71 (four AL, key-code byte pairs, key code without the
 ; release bit; FFh never matches) are always swallowed that way: the board
-; uses them for its own commands (Code+1, Code+2: USB keyboard mode).
+; uses them for its own commands (Code+1, Code+2: USB keyboard mode). When
+; bit 1 of 8000:7E70 is set (USB keyboard mode), every Code combination
+; (AL=1Bh) is swallowed, so Code belongs to the computer.
 ; AL is the key's character code, BH the raw key code (bit 7 = release).
 ; The typewriter's own handling of the key is unchanged.
 ;
@@ -53,7 +55,7 @@ VEC_7D      equ 7Dh * 4
 VEC_4A      equ 4Ah * 4
 VEC_KBD_OLD equ 0F8h * 4        ; spare vector: the original INT 4Ah
 MB_KEY      equ 7E60h
-MB_CTRL     equ 7E70h           ; poked by the board: bit 0 = swallow keys
+MB_CTRL     equ 7E70h           ; poked by the board: bit 0 = swallow keys, bit 1 = swallow Code combos
 MB_HOTKEYS  equ 7E71h           ; poked by the board: 4 x (AL, key code)
 MB_REQ         equ 7E00h
 MB_REP         equ 7E40h
@@ -66,7 +68,7 @@ header:
         dw      LEN_PARAS
         jmp     near entry      ; offset 6
         db      0, 0, 0, 0
-        db      'WW rpc module 4', 0
+        db      'WW rpc module 5', 0
 
         times   0C0h - ($ - $$) db 0
 params:
@@ -133,6 +135,11 @@ kbd:
         mov     dl, 1           ; DL = 1: swallow the key
         test    byte [MB_CTRL], 1 ; half duplex? (set by the board)
         jnz     .decided
+        cmp     al, 1Bh         ; a Code combination...
+        jne     .table
+        test    byte [MB_CTRL], 2 ; ...in USB keyboard mode?
+        jnz     .decided
+.table:
         mov     dh, bh
         and     dh, 7Fh         ; key code without the release bit
         mov     si, MB_HOTKEYS

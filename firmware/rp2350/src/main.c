@@ -230,15 +230,18 @@ static void handle_command(char *line) {
     } else if (strncmp(line, "usbkbd", 6) == 0 && (line[6] == 0 || line[6] == ' ')) {
         /* usbkbd off|full|half: type the typewriter's keys into the computer
          * as a USB keyboard (also Code+1 / Code+2 on the typewriter). */
+        /* usbkbd code cmd|ctrl: what Code+key sends (Command or Control). */
         if (line[6] == ' ') {
             const char *a = line + 7;
             if (strcmp(a, "full") == 0) ww_rpc_set_kbd_mode(WW_KBD_FULL);
             else if (strcmp(a, "half") == 0) ww_rpc_set_kbd_mode(WW_KBD_HALF);
             else if (strcmp(a, "off") == 0) ww_rpc_set_kbd_mode(WW_KBD_OFF);
-            else { printf("#ERR usage: usbkbd [off|full|half]\n"); return; }
+            else if (strcmp(a, "code cmd") == 0) ww_rpc_set_code_ctrl(false);
+            else if (strcmp(a, "code ctrl") == 0) ww_rpc_set_code_ctrl(true);
+            else { printf("#ERR usage: usbkbd [off|full|half|code cmd|code ctrl]\n"); return; }
         }
-        printf("#OK usbkbd %s host=%s\n", ww_rpc_kbd_mode_name(ww_rpc_kbd_mode()),
-               ww_usbkbd_connected() ? "yes" : "no");
+        printf("#OK usbkbd %s code=%s host=%s\n", ww_rpc_kbd_mode_name(ww_rpc_kbd_mode()),
+               ww_rpc_code_ctrl() ? "ctrl" : "cmd", ww_usbkbd_connected() ? "yes" : "no");
     } else if (strncmp(line, "rtladj ", 7) == 0) {
         ww_rpc_set_rtl_adjust((int16_t)strtol(line + 7, NULL, 10));
         printf("#OK rtladj %d units\n", (int)ww_rpc_rtl_adjust());

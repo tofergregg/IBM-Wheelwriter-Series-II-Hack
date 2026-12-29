@@ -131,6 +131,7 @@ python3 tools/wwraster.py picture.png --native --preview p.png   # then without 
 | `call INT AX [BX CX DX SI DI ES DS]` | run a software interrupt on the typewriter (hex); the reply is a `#C` line |
 | `halfduplex on\|off` | swallow keys (still reported) so the typewriter does not act on them |
 | `usbkbd [off\|full\|half]` | USB keyboard mode (as Code+1 / Code+2); alone, reports the mode |
+| `usbkbd code cmd\|ctrl` | in keyboard mode, Code+key sends Command+key (default) or Control+key |
 | `trace` | sample bus addresses and list the busiest (for a machine stuck in a loop) |
 | `resync` | restart the bus state machines |
 | `status`, `lpt`, `irq on\|off`, `init`, `type TEXT`, `send HEX…` | IBM-card emulation and interrupt diagnostics |
@@ -145,7 +146,7 @@ Output lines from the board:
 | `#K char a`, `#K key return`, `#K code+h fn=88` | a key read by the typewriter |
 | `#H …`, `#X …` | heartbeat and diagnostics, every 2 s |
 | `#P …` | bus started or stopped |
-| `#M usbkbd full\|half\|off` | USB keyboard mode changed |
+| `#M usbkbd full\|half\|off`, `#M usbkbd next: …` | USB keyboard mode changed; one-shot modifiers waiting for the next key |
 | `#T …` | `trace` results |
 | `log mem …`, `log out …` | writes the typewriter made to the window or ports 0x330/0x331 |
 
@@ -166,9 +167,37 @@ off restores the `halfduplex` setting. The rpc module always swallows these
 two combinations (a hotkey table the board writes at `8000:7E71`), so the
 typewriter never acts on them itself. `#K` lines are still printed.
 
-Keys map to a US layout: characters as typed, Return = Enter, Tab = Tab,
-Correct and Backspace = Backspace, arrows = arrows, Code+letter =
-Control+letter. Characters with no US key (fractions, §) are skipped.
+Keys map to a US layout. Characters go through as typed (Shift applied by
+the typewriter); Return = Enter, Tab = Tab, Correct and Backspace =
+Backspace, arrows = arrows.
+
+The typewriter lacks nine ASCII characters and has nine of its own, so its
+own stand in for them, paired on one key the way they are on a Mac keyboard:
+
+| Typewriter key (plain / Shift) | Types |
+|---|---|
+| ½ / ¼ | `{` / `}` |
+| ² / ³ | `<` / `>` |
+| § / ¶ | `\` / `\|` |
+| ± / ° | `` ` `` / `~` |
+| ¢ (Shift+6) | `^` |
+
+In keyboard mode the Code key belongs to the computer (the rpc module
+swallows every Code combination, so the typewriter runs none of its own Code
+functions):
+
+| On the typewriter | Sends |
+|---|---|
+| Code+letter or other key | Command+key (Shift too if held). `usbkbd code ctrl` makes it Control+key (Linux, Windows, terminals); `usbkbd code cmd` switches back |
+| Code+7, Code+8, Code+9 | Control, Option, Command for the next key; they stack, and pressing one again cancels it |
+| Code+0, then 1-9, 0, -, = | F1-F12 |
+| Code+Correct | Escape |
+| Code+Backspace | forward Delete |
+| Code+Left, Right, Up, Down | Home, End, Page Up, Page Down |
+
+Each latch change is reported as `#M usbkbd next: option command` (or
+`(none)`). A Mac's fn key is handled inside the keyboard, so instead of fn
+the board sends the keys fn would produce.
 
 - macOS may open Keyboard Setup Assistant the first time; choose ANSI or
   close it.

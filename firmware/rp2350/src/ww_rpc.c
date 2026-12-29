@@ -123,20 +123,42 @@ static char ebcdic_to_ascii(uint8_t e) {
 }
 
 /* ---- Duplex and USB keyboard mode --------------------------------------
- * The module swallows a key (tells the typewriter there was none) when bit 0
- * of 7E70 is set, and always swallows the Code combinations in the hotkey
- * table at 7E71, so the typewriter never acts on the mode switches. The
- * table holds (AL, key code) pairs; FFh never matches a key code. */
-#define KEY_1 0x01          /* key codes of the 1 and 2 keys (layout table) */
+ * The rpc module reads a control byte at 7E70:
+ *   bit 0  swallow every key (half duplex): the typewriter is told there was
+ *          none, so it does not act on it
+ *   bit 1  swallow every Code combination (set in USB keyboard mode, so Code
+ *          belongs to the computer and the typewriter runs none of its own
+ *          Code functions)
+ * and always swallows the Code combinations in the hotkey table at 7E71
+ * ((AL, key code) pairs; FFh never matches a key code), so the typewriter
+ * never acts on the mode switches. Keys are reported either way. */
+#define KEY_1 0x01          /* key codes (see key_layout) */
 #define KEY_2 0x09
+#define KEY_7 0x21
+#define KEY_8 0x29
+#define KEY_9 0x31
+#define KEY_0 0x39
 static const uint8_t hotkeys[8] = {0x1B, KEY_1, 0x1B, KEY_2, 0xFF, 0xFF, 0xFF, 0xFF};
+
+/* HID modifier bits */
+#define MOD_CTRL  0x01
+#define MOD_SHIFT 0x02
+#define MOD_ALT   0x04      /* Option on a Mac */
+#define MOD_GUI   0x08      /* Command on a Mac */
 
 static bool half_duplex;            /* the "halfduplex" command */
 static ww_kbd_mode_t kbd_mode;
+static uint8_t code_mod = MOD_GUI;  /* what Code+key adds: Command, or Control */
+static uint8_t latched;             /* one-shot modifiers for the next key */
+static bool fkey_next;              /* Code+0: the next key is an F-key */
 
 static void apply_duplex(void) {
-    bool swallow = kbd_mode == WW_KBD_HALF || (kbd_mode == WW_KBD_OFF && half_duplex);
-    ww_bus_poke_rom(CTRL_OFFSET, swallow ? 1 : 0);
+    uint8_t ctrl = 0;
+    if (kbd_mode == WW_KBD_HALF || (kbd_mode == WW_KBD_OFF && half_duplex))
+        ctrl |= 1;
+    if (kbd_mode != WW_KBD_OFF)
+        ctrl |= 2;
+    ww_bus_poke_rom(CTRL_OFFSET, ctrl);
 }
 
 void ww_rpc_init_window(void) {
@@ -154,6 +176,8 @@ const char *ww_rpc_kbd_mode_name(ww_kbd_mode_t m) {
 
 void ww_rpc_set_kbd_mode(ww_kbd_mode_t m) {
     kbd_mode = m;
+    latched = 0;
+    fkey_next = false;
     apply_duplex();
     printf("#M usbkbd %s%s\n", ww_rpc_kbd_mode_name(m),
            m != WW_KBD_OFF && !ww_usbkbd_connected() ? " (no USB host)" : "");
@@ -161,37 +185,116 @@ void ww_rpc_set_kbd_mode(ww_kbd_mode_t m) {
 
 ww_kbd_mode_t ww_rpc_kbd_mode(void) { return kbd_mode; }
 
-/* HID usage codes for the typewriter's named keys. Correct (the lift-off
- * key) and Backspace both send Backspace; the arrows send arrows. */
-static uint8_t named_key_usage(uint8_t code) {
+void ww_rpc_set_code_ctrl(bool ctrl) { code_mod = ctrl ? MOD_CTRL : MOD_GUI; }
+bool ww_rpc_code_ctrl(void) { return code_mod == MOD_CTRL; }
+
+static void report_latch(void) {
+    printf("#M usbkbd next:%s%s%s%s%s\n", latched & MOD_CTRL ? " control" : "",
+           latched & MOD_ALT ? " option" : "", latched & MOD_GUI ? " command" : "",
+           fkey_next ? " f-key" : "", latched || fkey_next ? "" : " (none)");
+}
+
+/* HID usage codes for the typewriter's named keys, plain and with Code.
+ * Correct (the lift-off key) and Backspace both send Backspace. With Code:
+ * Correct = Escape, Backspace = forward Delete, and the arrows give Page Up,
+ * Page Down, Home and End, as fn+arrows does on a Mac. */
+static uint8_t named_key_usage(uint8_t code, bool with_code) {
     switch (code) {
-    case 0x47: return 0x2C;   /* Space */
-    case 0x4A: return 0x2B;   /* Tab */
-    case 0x4F: return 0x2A;   /* Backspace: correct */
-    case 0x50: return 0x2A;   /* Backspace: backspace */
-    case 0x55: return 0x28;   /* Enter: return */
-    case 0x56: return 0x52;   /* Up */
-    case 0x57: return 0x50;   /* Left */
-    case 0x6D: return 0x51;   /* Down */
-    case 0x6F: return 0x4F;   /* Right */
+    case 0x47: return 0x2C;                       /* space */
+    case 0x4A: return 0x2B;                       /* tab */
+    case 0x4F: return with_code ? 0x29 : 0x2A;    /* correct: Escape / Backspace */
+    case 0x50: return with_code ? 0x4C : 0x2A;    /* backspace: Delete / Backspace */
+    case 0x55: return 0x28;                       /* return: Enter */
+    case 0x56: return with_code ? 0x4B : 0x52;    /* up: Page Up / Up */
+    case 0x57: return with_code ? 0x4A : 0x50;    /* left: Home / Left */
+    case 0x6D: return with_code ? 0x4E : 0x51;    /* down: Page Down / Down */
+    case 0x6F: return with_code ? 0x4D : 0x4F;    /* right: End / Right */
     default:   return 0;
     }
 }
 
-/* Type one typewriter key on the USB keyboard. Code+letter sends
- * Control+letter; characters with no key on a US keyboard are skipped. */
-static void usb_type_key(uint8_t al, uint8_t code) {
-    if (al == 0x1B) {
+/* The typewriter's nine characters that are not ASCII stand in for the nine
+ * ASCII characters its keyboard lacks, in pairs that sit on one key the way
+ * they do on a US Mac keyboard:
+ *   1/2 1/4 -> { }    superscript 2 3 -> < >    section, pilcrow -> \ |
+ *   plus-minus, degree -> ` ~                   cent (Shift+6) -> ^        */
+static char typewriter_extra(uint8_t ebcdic) {
+    switch (ebcdic) {
+    case 0xB8: return '{';      /* 1/2 */
+    case 0xB7: return '}';      /* 1/4 */
+    case 0xEA: return '<';      /* superscript 2 */
+    case 0xFA: return '>';      /* superscript 3 */
+    case 0xB5: return '\\';     /* section */
+    case 0xB6: return '|';      /* pilcrow */
+    case 0x8F: return '`';      /* plus-minus */
+    case 0x90: return '~';      /* degree */
+    case 0xB0: return '^';      /* cent */
+    default:   return 0;
+    }
+}
+
+/* F1-F12 after Code+0: the keys 1-9, 0, -, = (the top row). */
+static uint8_t fkey_usage(char ch) {
+    if (ch >= '1' && ch <= '9') return (uint8_t)(0x3A + (ch - '1'));
+    if (ch == '0') return 0x43;
+    if (ch == '-') return 0x44;
+    if (ch == '=') return 0x45;
+    return 0;
+}
+
+/* Send one key with the latched modifiers added, then clear the latch. */
+static void send_key(uint8_t mods, uint8_t usage) {
+    ww_usbkbd_tap(mods | latched, usage);
+    if (latched || fkey_next) {
+        latched = 0;
+        fkey_next = false;
+    }
+}
+
+/* Type one typewriter key on the USB keyboard. */
+static void usb_type_key(uint8_t al, uint8_t ah, uint8_t code) {
+    uint8_t mods, usage;
+    if (al == 0x1B) {                            /* a Code combination */
+        uint8_t latch = code == KEY_7 ? MOD_CTRL : code == KEY_8 ? MOD_ALT
+                      : code == KEY_9 ? MOD_GUI : 0;
+        if (latch) {                             /* one-shot modifier; again = cancel */
+            latched ^= latch;
+            report_latch();
+            return;
+        }
+        if (code == KEY_0) {                     /* the next key is an F-key */
+            fkey_next = !fkey_next;
+            report_latch();
+            return;
+        }
+        if ((usage = named_key_usage(code, true)) != 0) {
+            send_key(0, usage);
+            return;
+        }
+        /* Code+key = Command+key (or Control+key), with Shift if held. The
+         * key is named by its unshifted character. */
         char ch = code < 0x40 ? ebcdic_to_ascii(key_layout[code]) : 0;
-        if (ch >= 'a' && ch <= 'z')
-            ww_usbkbd_tap(0x01 /* left Control */, (uint8_t)(0x04 /* A */ + (ch - 'a')));
+        if (ch && ww_usbkbd_ascii_key(ch, &mods, &usage))
+            send_key((uint8_t)(code_mod | (ah & 0x02 ? MOD_SHIFT : 0)), usage);
         return;
     }
-    uint8_t usage = named_key_usage(code);
-    if ((al == 0x2B || al == 0x40) && usage)
-        ww_usbkbd_tap(0, usage);
-    else if (al != 0x2B && ebcdic_to_ascii(al))
-        ww_usbkbd_type_ascii(ebcdic_to_ascii(al));
+    if ((al == 0x2B || al == 0x40) && (usage = named_key_usage(code, false)) != 0) {
+        send_key(0, usage);
+        return;
+    }
+    if (al == 0x2B)
+        return;                                  /* other function keys */
+    char ch = ebcdic_to_ascii(al);
+    if (!ch)
+        ch = typewriter_extra(al);
+    if (!ch)
+        return;
+    if (fkey_next && (usage = fkey_usage(ch)) != 0) {
+        send_key(0, usage);
+        return;
+    }
+    if (ww_usbkbd_ascii_key(ch, &mods, &usage))
+        send_key(mods, usage);
 }
 
 static void report_key(uint8_t al, uint8_t ah, uint8_t bl, uint8_t bh) {
@@ -208,7 +311,7 @@ static void report_key(uint8_t al, uint8_t ah, uint8_t bl, uint8_t bh) {
         return;
     }
     if (kbd_mode != WW_KBD_OFF)
-        usb_type_key(al, code);
+        usb_type_key(al, ah, code);
     if (al == 0x1B) {
         char ch = code < 0x40 ? ebcdic_to_ascii(key_layout[code]) : 0;
         if (ch)

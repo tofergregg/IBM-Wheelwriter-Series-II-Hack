@@ -24,6 +24,10 @@ bool ww_usbkbd_tap(uint8_t modifiers, uint8_t usage);
  * character has no key (or the queue is full). */
 bool ww_usbkbd_type_ascii(char c);
 
+/* The modifier bits and usage code that type an ASCII character on a US
+ * layout. False if the character has no key. */
+bool ww_usbkbd_ascii_key(char c, uint8_t *modifiers, uint8_t *usage);
+
 /* Call often from the main loop. */
 void ww_usbkbd_poll(void);
 

@@ -38,11 +38,18 @@ bool ww_usbkbd_tap(uint8_t modifiers, uint8_t usage) {
     return true;
 }
 
-bool ww_usbkbd_type_ascii(char c) {
+bool ww_usbkbd_ascii_key(char c, uint8_t *modifiers, uint8_t *usage) {
     unsigned char u = (unsigned char)c;
     if (u >= 128 || !ascii_map[u][1])
         return false;
-    return ww_usbkbd_tap(ascii_map[u][0] ? KEYBOARD_MODIFIER_LEFTSHIFT : 0, ascii_map[u][1]);
+    *modifiers = ascii_map[u][0] ? KEYBOARD_MODIFIER_LEFTSHIFT : 0;
+    *usage = ascii_map[u][1];
+    return true;
+}
+
+bool ww_usbkbd_type_ascii(char c) {
+    uint8_t m, u;
+    return ww_usbkbd_ascii_key(c, &m, &u) && ww_usbkbd_tap(m, u);
 }
 
 /* Runs only inside tud_task (deferred call or HID callback). */
