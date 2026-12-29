@@ -9,11 +9,14 @@
 #include "pico/time.h"
 #include "ww_bus.h"
 #include "ww_lpt.h"
+#include "ww_usbkbd.h"
 
 #define REQ_OFFSET 0x7E00u
 #define REP_OFFSET 0x7E40u
 #define REP_SEQ    0x7E50u
 #define KEY_OFFSET 0x7E60u   /* AX, BX of each key the typewriter reads (INT 4Ah AH=00) */
+#define CTRL_OFFSET 0x7E70u  /* bit 0: the module swallows every key */
+#define HOTKEY_OFFSET 0x7E71u /* 4 x (AL, key code): keys the module always swallows */
 #define QUEUE_LEN  256u
 #define REPLY_TIMEOUT_US 5000000
 
@@ -119,11 +122,93 @@ static char ebcdic_to_ascii(uint8_t e) {
     return 0;
 }
 
+/* ---- Duplex and USB keyboard mode --------------------------------------
+ * The module swallows a key (tells the typewriter there was none) when bit 0
+ * of 7E70 is set, and always swallows the Code combinations in the hotkey
+ * table at 7E71, so the typewriter never acts on the mode switches. The
+ * table holds (AL, key code) pairs; FFh never matches a key code. */
+#define KEY_1 0x01          /* key codes of the 1 and 2 keys (layout table) */
+#define KEY_2 0x09
+static const uint8_t hotkeys[8] = {0x1B, KEY_1, 0x1B, KEY_2, 0xFF, 0xFF, 0xFF, 0xFF};
+
+static bool half_duplex;            /* the "halfduplex" command */
+static ww_kbd_mode_t kbd_mode;
+
+static void apply_duplex(void) {
+    bool swallow = kbd_mode == WW_KBD_HALF || (kbd_mode == WW_KBD_OFF && half_duplex);
+    ww_bus_poke_rom(CTRL_OFFSET, swallow ? 1 : 0);
+}
+
+void ww_rpc_init_window(void) {
+    for (unsigned i = 0; i < sizeof hotkeys; i++)
+        ww_bus_poke_rom(HOTKEY_OFFSET + i, hotkeys[i]);
+    apply_duplex();
+}
+
+void ww_rpc_set_halfduplex(bool on) { half_duplex = on; apply_duplex(); }
+bool ww_rpc_halfduplex(void) { return half_duplex; }
+
+const char *ww_rpc_kbd_mode_name(ww_kbd_mode_t m) {
+    return m == WW_KBD_FULL ? "full" : m == WW_KBD_HALF ? "half" : "off";
+}
+
+void ww_rpc_set_kbd_mode(ww_kbd_mode_t m) {
+    kbd_mode = m;
+    apply_duplex();
+    printf("#M usbkbd %s%s\n", ww_rpc_kbd_mode_name(m),
+           m != WW_KBD_OFF && !ww_usbkbd_connected() ? " (no USB host)" : "");
+}
+
+ww_kbd_mode_t ww_rpc_kbd_mode(void) { return kbd_mode; }
+
+/* HID usage codes for the typewriter's named keys. Correct (the lift-off
+ * key) and Backspace both send Backspace; the arrows send arrows. */
+static uint8_t named_key_usage(uint8_t code) {
+    switch (code) {
+    case 0x47: return 0x2C;   /* Space */
+    case 0x4A: return 0x2B;   /* Tab */
+    case 0x4F: return 0x2A;   /* Backspace: correct */
+    case 0x50: return 0x2A;   /* Backspace: backspace */
+    case 0x55: return 0x28;   /* Enter: return */
+    case 0x56: return 0x52;   /* Up */
+    case 0x57: return 0x50;   /* Left */
+    case 0x6D: return 0x51;   /* Down */
+    case 0x6F: return 0x4F;   /* Right */
+    default:   return 0;
+    }
+}
+
+/* Type one typewriter key on the USB keyboard. Code+letter sends
+ * Control+letter; characters with no key on a US keyboard are skipped. */
+static void usb_type_key(uint8_t al, uint8_t code) {
+    if (al == 0x1B) {
+        char ch = code < 0x40 ? ebcdic_to_ascii(key_layout[code]) : 0;
+        if (ch >= 'a' && ch <= 'z')
+            ww_usbkbd_tap(0x01 /* left Control */, (uint8_t)(0x04 /* A */ + (ch - 'a')));
+        return;
+    }
+    uint8_t usage = named_key_usage(code);
+    if ((al == 0x2B || al == 0x40) && usage)
+        ww_usbkbd_tap(0, usage);
+    else if (al != 0x2B && ebcdic_to_ascii(al))
+        ww_usbkbd_type_ascii(ebcdic_to_ascii(al));
+}
+
 static void report_key(uint8_t al, uint8_t ah, uint8_t bl, uint8_t bh) {
     uint8_t code = bh & 0x7f;
     const char *name = key_name(code);
     if (bh & 0x80 || code == 0x5F || code == 0x67)
         return;                                  /* releases, Shift, Code */
+    if (al == 0x1B && (code == KEY_1 || code == KEY_2)) {
+        /* Code+1 / Code+2: USB keyboard mode, full or half duplex. The same
+         * combination again turns it off; the other one switches. */
+        ww_kbd_mode_t want = code == KEY_1 ? WW_KBD_FULL : WW_KBD_HALF;
+        printf("#K code+%c fn=%02x\n", code == KEY_1 ? '1' : '2', bl);
+        ww_rpc_set_kbd_mode(kbd_mode == want ? WW_KBD_OFF : want);
+        return;
+    }
+    if (kbd_mode != WW_KBD_OFF)
+        usb_type_key(al, code);
     if (al == 0x1B) {
         char ch = code < 0x40 ? ebcdic_to_ascii(key_layout[code]) : 0;
         if (ch)

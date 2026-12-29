@@ -12,7 +12,9 @@ firmware/
       main.c             USB serial command interface, heartbeat, watchdog
       ww_bus.pio         PIO state machines for the 8088 bus
       ww_bus.c/.h        tables, DMA, write capture, resynchronization
-      ww_rpc.c/.h        remote calls, printing, keystroke reports
+      ww_rpc.c/.h        remote calls, printing, keystroke reports, USB keyboard mode
+      ww_usbkbd.c/.h     USB keyboard (HID) transport
+      ww_usb_descriptors.c, tusb_config.h   USB composite device: console + keyboard
       ww_lpt.c/.h        interrupt line and IBM-card port emulation (0x330/0x331)
       ww_dump.c/.h       receiver for the memory-dump module
       ww_module.c/.h     option-module helpers
@@ -45,6 +47,8 @@ firmware/
   and paper moves, bidirectional lines, line spacing, image rasters.
 - Keystroke capture through a hook on the keyboard service (INT 4Ah), in full
   or half duplex.
+- USB keyboard mode: Code+1 or Code+2 on the typewriter makes it type into
+  the computer as a USB keyboard (see below). New, not yet tested on hardware.
 - Memory dumps (dump module), the IBM card emulation (with your own copy of
   its ROM), and diagnostics: heartbeat, bus statistics, `trace`.
 
@@ -126,6 +130,7 @@ python3 tools/wwraster.py picture.png --native --preview p.png   # then without 
 | `ms N` | move the carrier N units (1/120 inch; negative = left) |
 | `call INT AX [BX CX DX SI DI ES DS]` | run a software interrupt on the typewriter (hex); the reply is a `#C` line |
 | `halfduplex on\|off` | swallow keys (still reported) so the typewriter does not act on them |
+| `usbkbd [off\|full\|half]` | USB keyboard mode (as Code+1 / Code+2); alone, reports the mode |
 | `trace` | sample bus addresses and list the busiest (for a machine stuck in a loop) |
 | `resync` | restart the bus state machines |
 | `status`, `lpt`, `irq on\|off`, `init`, `type TEXT`, `send HEX…` | IBM-card emulation and interrupt diagnostics |
@@ -140,8 +145,38 @@ Output lines from the board:
 | `#K char a`, `#K key return`, `#K code+h fn=88` | a key read by the typewriter |
 | `#H …`, `#X …` | heartbeat and diagnostics, every 2 s |
 | `#P …` | bus started or stopped |
+| `#M usbkbd full\|half\|off` | USB keyboard mode changed |
 | `#T …` | `trace` results |
 | `log mem …`, `log out …` | writes the typewriter made to the window or ports 0x330/0x331 |
+
+### USB keyboard mode
+
+The board is a composite USB device: the serial console plus a "Wheelwriter
+Keyboard" (a standard boot keyboard, no driver needed). With the rpc module,
+the typewriter can type into the computer:
+
+| On the typewriter | Mode |
+|---|---|
+| Code+1 | full duplex: the typewriter prints and the computer gets the keys |
+| Code+2 | half duplex: only the computer gets the keys |
+| the same combination again | back to normal |
+
+Code+1 and Code+2 also switch directly between the two, and turning the mode
+off restores the `halfduplex` setting. The rpc module always swallows these
+two combinations (a hotkey table the board writes at `8000:7E71`), so the
+typewriter never acts on them itself. `#K` lines are still printed.
+
+Keys map to a US layout: characters as typed, Return = Enter, Tab = Tab,
+Correct and Backspace = Backspace, arrows = arrows, Code+letter =
+Control+letter. Characters with no US key (fractions, §) are skipped.
+
+- macOS may open Keyboard Setup Assistant the first time; choose ANSI or
+  close it.
+- Don't turn on Wheelwriter Writer's "Typewriter keys" capture while using
+  this mode with that app, or each key arrives twice.
+- Bluetooth is a possible next step: the RP2350B-Plus-W's CYW43439 radio
+  (GPIO36-39) is clear of the bus pins, and the keyboard transport
+  (`src/ww_usbkbd.c`) is separate from the key mapping (`src/ww_rpc.c`).
 
 ## Units and character codes
 
