@@ -1,0 +1,9 @@
+PASS - REV D CPL AUDIT
+44 rows; unique references;44 fitted SMT parts in current PCB/BOM.
+All placement centers and angles exactly match native KiCad position export
+and source PCB footprint anchors; coordinates use existing Gerber origin.
+All Top; rotations normalized modulo360; no DNP or through-hole features.
+Included:C1-C8,D1,Q1-Q3,R1-R28,U2-U5.
+R10 is fitted0ohms; R13/R16 remain100ohms per BOM.
+Assembly-library pin1/polarity/rotation must be reviewed after part matching.
+No source schematic/PCB/manufacturing geometry changed for this export.

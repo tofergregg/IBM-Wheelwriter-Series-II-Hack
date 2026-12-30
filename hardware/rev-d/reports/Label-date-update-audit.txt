@@ -1,0 +1,6 @@
+PASS - 2026-12-29 label/date update
+J2 TW1 silkscreen center: local(55.6,127.0)mm, PCB(105.6,177.0)mm.
+J1 TW1 unchanged: local(91.5,127.0)mm.
+Exactly one PCB item changed: J2 TW1 text position.
+All footprints, tracks, vias, zones, nets and board edges unchanged.
+Schematic title-block date and visible heading updated to2026-12-29.

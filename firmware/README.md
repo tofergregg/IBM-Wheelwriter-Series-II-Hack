@@ -47,7 +47,7 @@ firmware/
   and paper moves, bidirectional lines, line spacing, image rasters.
 - Keystroke capture through a hook on the keyboard service (INT 4Ah), in full
   or half duplex.
-- USB keyboard mode: Code+1 or Code+2 on the typewriter makes it type into
+- USB keyboard mode: Code+3 or Code+2 on the typewriter makes it type into
   the computer as a USB keyboard (see below). New, not yet tested on hardware.
 - Memory dumps (dump module), the IBM card emulation (with your own copy of
   its ROM), and diagnostics: heartbeat, bus statistics, `trace`.
@@ -82,6 +82,19 @@ cmake --build build-rpc -j
 
 Hold BOOT while plugging in USB (or while pressing RESET), then copy
 `build-rpc/wheelwriter_interface.uf2` to the drive that appears.
+
+No button needed once the board is running this firmware: opening its
+serial port at 1200 baud reboots it into the bootloader, and the drive
+appears. Close `wwterm` (or anything else using the port) first:
+
+```
+stty -f /dev/cu.usbmodem* 1200        # macOS
+stty -F /dev/ttyACM0 1200             # Linux
+```
+
+`picotool load -f -x wheelwriter_interface.uf2` does the same in one step
+(reboot, flash, run). The BOOT button is only needed for a board with no
+firmware, or one that has crashed so badly USB no longer answers.
 
 Build options:
 
@@ -130,7 +143,7 @@ python3 tools/wwraster.py picture.png --native --preview p.png   # then without 
 | `ms N` | move the carrier N units (1/120 inch; negative = left) |
 | `call INT AX [BX CX DX SI DI ES DS]` | run a software interrupt on the typewriter (hex); the reply is a `#C` line |
 | `halfduplex on\|off` | swallow keys (still reported) so the typewriter does not act on them |
-| `usbkbd [off\|full\|half]` | USB keyboard mode (as Code+1 / Code+2); alone, reports the mode |
+| `usbkbd [off\|full\|half]` | USB keyboard mode (as Code+3 / Code+2); alone, reports the mode |
 | `usbkbd code cmd\|ctrl` | in keyboard mode, Code+key sends Command+key (default) or Control+key |
 | `trace` | sample bus addresses and list the busiest (for a machine stuck in a loop) |
 | `resync` | restart the bus state machines |
@@ -158,14 +171,19 @@ the typewriter can type into the computer:
 
 | On the typewriter | Mode |
 |---|---|
-| Code+1 | full duplex: the typewriter prints and the computer gets the keys |
+| Code+3 | full duplex: the typewriter prints and the computer gets the keys |
 | Code+2 | half duplex: only the computer gets the keys |
 | the same combination again | back to normal |
 
-Code+1 and Code+2 also switch directly between the two, and turning the mode
+Code+3 and Code+2 also switch directly between the two, and turning the mode
 off restores the `halfduplex` setting. The rpc module always swallows these
 two combinations (a hotkey table the board writes at `8000:7E71`), so the
 typewriter never acts on them itself. `#K` lines are still printed.
+
+Code+1 is left to the typewriter: it turns its own Spell Check on and off.
+Spell Check beeps at misspelled words in full duplex, because the typewriter
+sees the keys; turn it off with Code+1 before Code+3, or use half duplex.
+(In keyboard mode Code+1 goes to the computer as Command+1.)
 
 Keys map to a US layout. Characters go through as typed (Shift applied by
 the typewriter); Return = Enter, Tab = Tab, Correct and Backspace =

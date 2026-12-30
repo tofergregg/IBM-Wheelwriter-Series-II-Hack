@@ -1,0 +1,12 @@
+Designator,Quantity,Description,Manufacturer,MPN,Mouser Part #,Notes
+"J1, J2",2,22-contact 1.25 mm top-contact FFC connector (typewriter option-bus cables),Molex,39-53-2224,538-39-53-2224,Through-hole
+U1,1,RP2350B-Plus-W module,Waveshare,RP2350B-Plus-W,,Plugs into the U1 sockets
+U1 sockets,2,"1x20 female header, 2.54 mm",Samtec,SSW-120-01-G-S,,Soldered to the board; 8.51 mm socket body
+U1 male headers,2,"1x20 male header, 2.54 mm",Samtec,TSW-120-07-G-S,,Soldered to the module; skip if it already has headers of the right height
+J5,1,"2x17 male header, 2.54 mm (logic analyser: 26 signals, 8 ground)",Samtec,TSW-117-07-G-D,,Optional: only needed for probing
+J6,1,"2x10 male header, 2.54 mm (spare patch / probe points)",Samtec,TSW-110-07-G-D,,Optional: IRQ is hardwired through R10
+J7,1,"1x12 male header, 2.54 mm (wires to the module underside)",Samtec,TSW-112-07-G-S,,"Needed for GPIO26 (the IRQ line), see the Rev C README"
+"TP6, TP7",2,"1x1 male header pin, 2.54 mm (ground posts)",Samtec,TSW-101-07-G-S,,Optional: probe ground
+TP9,1,"Ground wire loop (GND USB LOOP), 3 mm pitch",,"Tinned copper wire, 0.5 mm",,Formed from wire; no part to buy
+J1 / J2 cables,2,"22-contact 1.25 mm Type A same-side FFC cable, about 50 mm",,,,Not on the board: the cables to the typewriter. Same-side contacts at both ends. Molex 15168 starts at 76 mm (15168-0281); confirm a 50 mm source and the fit
+J7 wire harness,1,"Female/female jumper wires, 75 mm, 20-pack",Adafruit,1951,485-1951,Not on the board. Cut one end and solder it to the module underside; omit if you have suitable leads

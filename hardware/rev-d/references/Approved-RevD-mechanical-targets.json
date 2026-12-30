@@ -1,0 +1,50 @@
+{
+  "status": "Mechanical fit proposal; not routed or manufacturing files",
+  "datum": "Original card upper-left in component/top view, mm; back view mirrors X only",
+  "original_card_mm": [
+    97.0,
+    148.0
+  ],
+  "rev_d_bounds_original_frame_mm": [
+    0,
+    28.6,
+    97,
+    136
+  ],
+  "mount_original_frame_mm": [
+    7.8,
+    32.6
+  ],
+  "mount_rev_d_mm": [
+    7.8,
+    4
+  ],
+  "mount_drill_mm": 4,
+  "spacing_corresponding_pins_mm": 37.75,
+  "original_mouth_y_mm": 140.3,
+  "new_mouth_y_mm": 164.55,
+  "mouth_edge_separation_mm": 24.25,
+  "targets": {
+    "J1": {
+      "origin_mm": [
+        61.5,
+        131.8
+      ],
+      "rotation_deg": 0,
+      "pin22_from_original_back_left_mm": 9.25,
+      "pin22_from_original_top_left_mm": 87.75,
+      "mouth_original_frame_y_mm": 164.55
+    },
+    "J2": {
+      "origin_mm": [
+        23.75,
+        131.8
+      ],
+      "rotation_deg": 0,
+      "pin22_from_original_back_left_mm": 47.0,
+      "pin22_from_original_top_left_mm": 50.0,
+      "mouth_original_frame_y_mm": 164.55
+    }
+  },
+  "qualification": "Uses J1 pin22 back-view9.25mm as anchor and confirmed37.75mm spacing. J2 back-view47.00mm supersedes inconsistent46mm estimate for this fit proposal."
+}

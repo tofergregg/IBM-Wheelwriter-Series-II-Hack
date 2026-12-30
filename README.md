@@ -12,6 +12,7 @@ I have tested the card on a Wheelwriter 30 Series II and a Wheelwriter 1500, and
 
 ```
 hardware/rev-c/     KiCad project, BOM and fabrication files for the Rev C board
+hardware/rev-d/     Rev D: the Rev C circuit with the connectors in the right place (not yet built)
 firmware/           RP2350 firmware, the 8088 option module, and host tools
 software/mac/       Wheelwriter Writer, a small WYSIWYG editor for macOS
 software/windows/   (to do)
@@ -48,6 +49,8 @@ PIO state machines and DMA. See `firmware/README.md` and `docs/`.
 
 1. Build a Rev C board (`hardware/rev-c/README.md`). Note its open issue: the
    cable connectors are about 1 cm out of position. If you end up with the 7in (178mm) cables from the BOM, they will work fine, though you will want to tape them down so the print head does not hit them on the way past.
+   Rev D (`hardware/rev-d/README.md`) fixes the connector positions for short
+   cables, but has not been built yet.
 2. Build and flash the firmware (`firmware/README.md`).
 3. Plug the board into the typewriter's option connectors with same-side
    (Type A) 22-way 1.25 mm flat cables, switch on, and print:

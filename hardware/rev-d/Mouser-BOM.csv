@@ -1,0 +1,15 @@
+Mouser part number,Quantity,References,Description,Manufacturer part number,Notes,Product URL
+538-39-53-2224,2,"J1, J2",22-contact 1.25 mm top-contact FFC connector,39-53-2224,,https://www.mouser.com/en/ProductDetail/Molex/39-53-2224
+595-74LVC4245ADWRG4,1,U2,"5 V / 3.3 V bus transceiver, wide SOIC-24",SN74LVC4245ADWRG4,SOIC DW package. Order SN74LVC4245ADWRG4 (cut tape); same device/package as ADW. Do not select PW or DB.,https://www.mouser.com/en/ProductDetail/Texas-Instruments/SN74LVC4245ADWRG4
+595-SN74LVC245ADW,3,"U3, U4, U5","Input buffer, wide SOIC-20",SN74LVC245ADW,Tube packaging; do not select PW or DB.,https://www.mouser.com/en/ProductDetail/Texas-Instruments/SN74LVC245ADW
+625-SS14-E3,1,D1,"1 A 40 V Schottky diode, SMA",SS14-E3/61T,,https://www.mouser.com/en/ProductDetail/Vishay-Semiconductors/SS14-E3%2F61T
+603-RC1206FR-0710KL,3,"R1, R2, R7","10 kohm 1% resistor, 1206",RC1206FR-0710KL,,https://www.mouser.com/en/ProductDetail/YAGEO/RC1206FR-0710KL
+80-C1206C104K3R,6,"C1, C2, C3, C4, C5, C8","100 nF 25 V X7R capacitor, 1206",C1206C104K3RACTU,Six fitted capacitors; optional C10 excluded.,https://www.mouser.com/en/ProductDetail/KEMET/C1206C104K3RACTU
+80-C1206C106K4P,2,"C6, C7","10 uF 16 V X5R capacitor, 1206",C1206C106K4PACTU,,https://www.mouser.com/en/ProductDetail/KEMET/C1206C106K4PACTU
+603-RC1206JR-070RL,5,"R3, R4, R5, R6, R10","0 ohm link resistor, 1206",RC1206JR-070RL,R3-R6 and IRQ drain link R10 fitted. Optional chassis link R29 excluded.,https://www.mouser.com/en/ProductDetail/YAGEO/RC1206JR-070RL
+621-DMG2302UK-7,3,"Q1, Q2, Q3","Logic-level N-MOSFET, SOT-23",DMG2302UK-7,Recommended substitute for AO3400A: same G1/S2/D3 pinout; 20 V rating; RDS(on) specified at 2.5 V. PCB unchanged.,https://www.mouser.com/en/ProductDetail/Diodes-Incorporated/DMG2302UK-7
+603-RC1206FR-07150RL,3,"R8, R11, R14","150 ohm 1% resistor, 1206",RC1206FR-07150RL,,https://www.mouser.com/en/ProductDetail/YAGEO/RC1206FR-07150RL
+603-RC1206FR-07100KL,15,"R9, R12, R15, R17, R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28","100 kohm 1% resistor, 1206",RC1206FR-07100KL,Includes four added strobe pull-downs R25-R28.,https://www.mouser.com/en/ProductDetail/YAGEO/RC1206FR-07100KL
+71-CRCW1206100RFKEAH,2,"R13, R16","100 ohm 1% high-power resistor, 1206",CRCW1206100RFKEAHP,R13/R16 spare drivers only. R10 uses 0 ohms. Retain the HP high-power series.,https://www.mouser.com/en/ProductDetail/Vishay/CRCW1206100RFKEAHP
+,2,J1 / J2 cables,"22-contact 1.25 mm Type A same-side FFC, about 50 mm",,"Rev D is laid out for 50 mm cables. Molex 15168 (Premo-Flex, 1.25 mm, 22 circuits, Type A) starts at 76 mm (15168-0281); confirm a 50 mm source and the bend in the machine before ordering. Rev C used 178 mm (15168-0289).",
+485-1951,1,J7 wire harness,"20-pack female/female jumper wires, 75 mm",1951,One pack. Cut off one connector and solder that end to module underside; keep female end for J7. GPIO26 is required for default IRQ. Omit if suitable leads are on hand.,https://www.mouser.com/en/ProductDetail/Adafruit/1951

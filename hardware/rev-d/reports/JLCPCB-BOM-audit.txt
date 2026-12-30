@@ -1,0 +1,8 @@
+PASS - JLCPCB SMT ASSEMBLY BOM
+11 grouped part numbers /44 placements.
+Exact reference-set equality with CPL.csv; no duplicates or missing placements.
+Every included row is Fit in the source BOM; MPN/manufacturer retained.
+R10 is RC1206JR-070RL fitted0ohms; R13/R16 CRCW1206100RFKEAHP retained.
+DNP, through-hole parts, Waveshare module, headers and board features omitted.
+JLCPCB Part # blank pending verified inventory matching in order flow.
+No schematic, PCB or Gerber geometry changed.

@@ -1,0 +1,45 @@
+(footprint "GroundLoop_Wire_P3mm"
+	(version 20240108)
+	(generator "pcbnew")
+	(layer "F.Cu")
+	(property "Reference" "TP9"
+		(at 2.8 0 90)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size .8 .8)
+				(thickness .12))))
+	(property "Value" "GND USB LOOP"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects
+			(font
+				(size 1 1)
+				(thickness .15))))
+	(attr through_hole)
+	(fp_rect
+		(start -1.2 -2.7)
+		(end 1.2 2.7)
+		(stroke
+			(width .05)
+			(type solid))
+		(fill none)
+		(layer "F.CrtYd"))
+	(fp_line
+		(start 0 -1.5)
+		(end 0 1.5)
+		(stroke
+			(width .5)
+			(type solid))
+		(layer "F.Fab"))
+	(pad "1" thru_hole circle
+		(at 0 -1.5)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask"))
+	(pad "2" thru_hole circle
+		(at 0 1.5)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")))

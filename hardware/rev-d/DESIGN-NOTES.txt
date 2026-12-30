@@ -1,0 +1,190 @@
+WHEELWRITER INTERFACE REV D - FINAL DESIGN NOTES
+2026-12-15
+
+AUTHORITY / SCOPE
+The updated RevC-KiCad-Design-Prompt.md in references is the electrical
+baseline. Subsequent user instructions put J1/JP1 RIGHT and J2/JP2 LEFT,
+and authorize omitting J3/J4 to finish routing on two layers. J3/J4 are
+removed from the PCB, schematic and BOM. There is no stacking pass-through.
+All44 remaining contact-to-signal assignments and tested MCU assignments
+are retained. Rev D follows the approved mechanical template. No electrical, firmware
+or power-path redesign is included.
+
+MECHANICAL - APPROVED REV D FIT TEMPLATE
+Board bounding envelope97x136mm,1.6mm nominal, two1oz copper layers.
+H1 center is local(7.8,4.0)mm;4mm plated hole and7mm CHASSIS ring.
+The same original-card mounting location(7.8,32.6)mm is retained.
+Rev D upper-left is original-frame(0,28.6)mm, extending to Y164.6mm.
+Thus the board extends16.6mm past the original148mm card bottom, as
+shown in the user-approved template. The fitted top-to-mount distance
+remains4mm. Original-card width97mm and corresponding-pin spacing37.75mm.
+
+J1 physical contact1: local(61.50,131.80)mm, rotation0; RIGHT in top view.
+J2 physical contact1: local(23.75,131.80)mm, rotation0; LEFT in top view.
+Physical contact22: J1 top-viewX87.75; J2 top-viewX50.00mm.
+Back/solder view: J1 contact22X9.25; J2 contact22X47.00mm.
+The latter is derived from the confirmed37.75mm spacing and was included
+in the approved template, superseding the earlier46mm estimate.
+All pin orders and per-contact signal assignments remain exactly Rev C.
+
+Connector entry edges are localY135.95mm; original-frameY164.55mm.
+Original entry edges are original-frameY140.30mm(148-7.70).
+Their in-plane separation is24.25mm; use50mm same-side TypeA cables.
+The paper fit template was approved; check installed cable bends/clearance.
+
+All retained parts except J1/J2 are translated3.8mm right within the new
+board coordinates, preserving their physical positions relative to H1.
+The module's antenna and USB cutouts are retained: left notchX0..17.4,
+Y47.4..72.4; right notchX70.3..97,Y48..72mm. Antenna copper/track/via
+exclusion is retained and shifted with the module. These cutouts lie
+within the approved97x136mm bounding envelope.
+
+CONNECTORS / CABLE ORDER
+Molex39-53-2224 remains the22-contact,1.25mm, top-contact, right-angle part.
+Both cable ends must present exposed copper toward their connector's
+upper contacts, away from that connector's PCB. The proposed opposing-mouth
+route uses a same-side TypeA ribbon with a service bend and no axial
+half-twist. In the orientation supplied by the user, the order is mirrored:
+physical carrier contact c carries TYPEWRITER pin23-c. Moving a connector
+in the PCB plane did not change that electrical rule.
+
+Physical contact1 is a square copper pad for CAD/manufacturer identification.
+TW1 silkscreen identifies typewriter pin1 at physical contact22.
+Connector-contact-map.csv gives all22 contact rows for J1 and J2.
+Connector-placement-map.csv gives positions and opening directions.
+The complete contact assignments are compared against the pre-swap source.
+No new cable continuity measurement was possible here. Verify the real
+cables and installed orientation before ordering. Useful unpowered checks:
+  typewriter JP1-8 IRQ5_N -> J1 physical15;
+  typewriter JP1-11 RESET_N -> J1 physical12;
+  typewriter JP2-2 +5V -> J2 physical21;
+  typewriter JP2-6 +5V -> J2 physical17;
+  typewriter JP2-4 GND -> J2 physical19.
+Only JP2-2/6 supply +5V_BUS; no JP1 pin is connected to the supply rail.
+
+UNDERSIDE CONNECTION
+Keep the two module sockets. Short insulated wires from the underside pads
+terminate at J7, a1x12,2.54mm header beside the module. A female harness
+lets the module unplug. Attach wires before seating the module, insulate
+from header shafts, keep them away from the antenna, and leave a service loop.
+J7-1..10: GPIO26..35; J7-11: GPIO43; J7-12: GND reference.
+Eleven GPIO wires are provided for, not14/15. The edge-header grounds
+already establish common ground; J7-12 is not an underside-array GPIO pad.
+Only GPIO26 is required for the default interrupt; J6 needs no shunt. Wire GPIO35 as well to
+use S7 power sense. Other sense/driver wires may wait until needed.
+
+Official Waveshare underside identities:
+GPIO26=P5,27=P7,28=P9,29=P11,30=P13,31=P15,
+32=P2,33=P4,34=P6,35=P8,43=P10.
+Bottom view with USB up:
+  43 33 30 27 24
+  44 34 31 28 25
+  45 35 32 29 26
+Leave24,25,44,45 unused. GPIO23 and36-39 remain reserved as specified.
+The measured pad pitch is2.54mm, pad size about1.5mm. The official drawing
+still does not dimension array position relative to the edge headers, so
+no unverified pogo/adapter alignment is used.
+
+Selected SSW-120-01-G-S socket body8.51mm + TSW-120-07-G-S male insulator
+2.54mm gives about11.05mm carrier-top to module-bottom, nominal fully seated.
+Check reused header dimensions. Pogo contacts would need matching compressed
+height, X/Y measurements and retention. Soldered headers could nominally
+space the module about2.54mm above the carrier, but flash/wire clearance
+would need measuring. Those two alternatives were not selected.
+
+ELECTRICAL / DEFAULT ASSEMBLY
+U2 SN74LVC4245ADW: TTL-compatible5V A side,3.3V B side, SOIC24 wide.
+U3/U4/U5 SN74LVC245ADW:3.3V receivers,5.5V-tolerant inputs, SOIC20 wide.
+DW pinouts were checked against the TI references. Address/control remain
+input-only. AD0-7 use GPIO0-7; A8-15 use8-15; A16-19 use16-19;
+ALE/IO_M/WR_N use20/21/22; DIR/OE_N/BUSCLK remain40/41/42.
+DIR and OE_N retain10k pull-ups: receive and disabled at reset.
+GPIO numbers mean RP2350 GPIO numbers, not misleading legacy header labels.
+
+IRQ5_N is permanently connected from J1 physical contact15 (typewriter
+JP1-8) to Q1 through fitted R10=0ohms. DRV1 is merged into IRQ5_N.
+J6 pins5 and6 remain on that same net for probing or external jumpers.
+A short front-copper bridge joins their pads; no IRQ shunt is required.
+The row reads "IRQ5_N = D1 (hardwired)". This connection cannot be
+isolated by removing a J6 shunt; remove R10 to disconnect the Q1 drain.
+The other nine spare nets attach only to their main FFC and J6 until
+patched. J6 odd pins are bus, even pins functions. All other columns are
+open by default. See J6-jumper-map.csv.
+Q1-3 AO3400A use GPIO26/27/28 through150ohms;100k gate pull-downs;
+source GND. Q1 drain reaches IRQ5_N through fitted R10=0ohms (1206);
+Q2/Q3 drains reach DRV2/DRV3 through R13/R16=100ohms. HIGH asserts low;
+LOW releases.
+The selected MOSFET is specified at2.5V gate drive. Drain resistors use
+high-power1206 parts. Measure IRQ low voltage with the actual pull-up/load.
+R10 is a fitted Yageo RC1206JR-070RL zero-ohm link on the IRQ5_N path
+with no J6 shunt. The working RevB bodge has no drain resistor,
+and the typewriter pull-up is unknown; 100ohms could raise the asserted
+IRQ level above0.8V. Retain the footprint so 100ohms can be restored if
+testing warrants it. R13 and R16, the spare-driver drain resistors, remain
+100ohms high-power parts. The R10 footprint is retained. The J6 copper bridge hardwires the IRQ;
+R10 pad and stencil geometry are unchanged.
+
+U5 senses S1-S8 on A1-A8, outputs GPIO29,30,31,32,33,34,35,43 respectively.
+Every input has100k to GND. S7 is the seventh channel A7/B7, absent from J6:
++5V_BUS -> R7=10k -> S7. At5.08V the divider gives about4.62V. It senses
+rail decay, not the instantaneous physical switch movement.
+
+R3/R4/R5 are fitted0ohms for ALE/WR_N/IO_M; replace with33-100ohms if
+measurements justify damping. R6=0ohms bypasses the optional ALE Schmitt.
+C9=33pF C0G is DNP. U6 and its C10 decoupler are DNP; remove R6 if fitting
+the Schmitt and C10. R25-R28 are fitted100k pull-downs on ALE_RC,
+IO_M_BUF,WR_N_BUF,BUSCLK. ALE_RC is before the optional Schmitt input, so
+its input stays biased when R6 is removed. Biasing is not line termination.
+All resistors/capacitors are1206. C1-C5/C8:100nF25V X7R; C6/C7:10uF16V X5R.
+
+J5 carries26 signals and8 spread-out grounds, at most4 successive signals
+between grounds. GPIO40 is included. TP1/2 are DIR/OE_N; TP3/4/5 are the
+5V-side strobes. TP6/7 are ground posts. TP9 is a USB-side ground loop:
+form approximately0.5mm tinned wire into a U,3mm lead spacing, about4mm high.
+
+POWER / USB TRANSITIONS
+Retained: +5V_BUS -> SS14 -> module VSYS39; VBUS40 unconnected on carrier;
+module3V3_OUT36 powers logic. U2's5V rail is before the carrier SS14.
+USB and typewriter circuit grounds remain common. R29 remains DNP.
+The user reports USB dropouts at typewriter ON/OFF while the MCU keeps
+running, cured by another host-ground connection. This supports checking
+ground transients but does not quantify the exact mechanism. The planned
+remedy is an external full-speed USB isolator; the module owns USB-C.
+A TP9 lead intentionally joining host ground would bypass such isolation.
+
+D2 is a DNP SMA TVS footprint from +5V_BUS to GND, cathode toward5V, near
+the bottom-right connector. Provisional candidate SMAJ6.0A retains6V
+standoff because the suggested SMAJ5.0A example has5V standoff below the
+reported5.08V rail. Select after measuring maximum rail/transients/leakage.
+Their specified pulse clamp voltages exceed the module's VSYS limit; this
+is not precision overvoltage protection or a claimed USB-dropout cure.
+Source: https://www.bourns.com/data/global/pdfs/smaj.pdf
+No power-path redesign or chassis-bond assumption was made.
+
+ROUTING / MANUFACTURING
+Final board has TWO copper layers. Signal minimum width/clearance0.15mm;
+power tracks nominally0.5mm, with short narrower pin-escape sections.
+Vias0.6mm copper/0.3mm drill; copper-to-edge minimum0.5mm; hole clearance
+minimum0.25mm. Order1oz copper, not2oz, for these signal dimensions.
+U1 socket lands are1.7mm diameter with1mm holes:0.35mm annular rings.
+Their centers, pitch and drills are unchanged; round lands were reduced
+from1.8mm to open routing channels. All other component lands are retained.
+Ground stitching joins both pours independently of the module's internal
+GND connections. Thermal gap/spoke width0.2mm. U1 GND pads3,8,13,28,38, J1 contact2, and TP9 pad2 have
+solid ground connections where thermal spokes were starved; these pads
+can need more soldering heat. The minimum-spoke check was not waived.
+The RF copper/track/via exclusion is retained on both copper layers.
+Final routing contains1673 track segments and237 vias.
+
+PCB upload ZIP contains only the six Gerber layers and plated drill file.
+The separate top stencil has167 apertures for default fitted SMD parts.
+U6,C9,C10,D2,R29 are excluded from that stencil, but their paste pads remain
+in the editable PCB for a future all-options stencil. No bottom stencil.
+
+LIMITS / BEFORE ORDERING
+ERC/DRC validate connectivity and geometry, not real typewriter waveforms,
+USB transients, supply-current headroom, thermals or firmware behavior.
+The Rev C circuit was reported working; Rev D retains its electrical mapping.
+Available supply current/radio bursts and the actual IRQ pull-up still
+need hardware checks. Verify cable continuity and mechanical plug clearance.
+See VALIDATION.txt and reports for the exact final check/export results.

@@ -1,0 +1,4 @@
+2026-12-15: User requested merging IRQ5_N and DRV1. Q1 drain connects
+through fitted R10=0ohms directly to JP1-8. Keep J6 pins5/6 on the
+merged net for probing/jumper access; label IRQ5_N = D1 (hardwired).
+No interrupt shunt required. Update schematic/maps/BOM/notes and ERC/DRC.

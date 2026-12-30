@@ -132,13 +132,15 @@ static char ebcdic_to_ascii(uint8_t e) {
  * and always swallows the Code combinations in the hotkey table at 7E71
  * ((AL, key code) pairs; FFh never matches a key code), so the typewriter
  * never acts on the mode switches. Keys are reported either way. */
-#define KEY_1 0x01          /* key codes (see key_layout) */
+#define KEY_3 0x11          /* key codes (see key_layout). Code+1 is left
+                             * alone: it turns the typewriter's Spell Check
+                             * on and off. */
 #define KEY_2 0x09
 #define KEY_7 0x21
 #define KEY_8 0x29
 #define KEY_9 0x31
 #define KEY_0 0x39
-static const uint8_t hotkeys[8] = {0x1B, KEY_1, 0x1B, KEY_2, 0xFF, 0xFF, 0xFF, 0xFF};
+static const uint8_t hotkeys[8] = {0x1B, KEY_3, 0x1B, KEY_2, 0xFF, 0xFF, 0xFF, 0xFF};
 
 /* HID modifier bits */
 #define MOD_CTRL  0x01
@@ -302,11 +304,11 @@ static void report_key(uint8_t al, uint8_t ah, uint8_t bl, uint8_t bh) {
     const char *name = key_name(code);
     if (bh & 0x80 || code == 0x5F || code == 0x67)
         return;                                  /* releases, Shift, Code */
-    if (al == 0x1B && (code == KEY_1 || code == KEY_2)) {
-        /* Code+1 / Code+2: USB keyboard mode, full or half duplex. The same
+    if (al == 0x1B && (code == KEY_3 || code == KEY_2)) {
+        /* Code+3 / Code+2: USB keyboard mode, full or half duplex. The same
          * combination again turns it off; the other one switches. */
-        ww_kbd_mode_t want = code == KEY_1 ? WW_KBD_FULL : WW_KBD_HALF;
-        printf("#K code+%c fn=%02x\n", code == KEY_1 ? '1' : '2', bl);
+        ww_kbd_mode_t want = code == KEY_3 ? WW_KBD_FULL : WW_KBD_HALF;
+        printf("#K code+%c fn=%02x\n", code == KEY_3 ? '3' : '2', bl);
         ww_rpc_set_kbd_mode(kbd_mode == want ? WW_KBD_OFF : want);
         return;
     }

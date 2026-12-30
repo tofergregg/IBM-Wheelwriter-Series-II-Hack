@@ -1,0 +1,3 @@
+Reference,Typewriter connector,Side (top view),Cable opening edge,Physical contact1 X mm,Physical contact1 Y mm,Rotation deg,Contact-to-signal rule
+J1,JP1,Right,Bottom,61.5,131.8,0,Unchanged: contact c = typewriter pin 23-c
+J2,JP2,Left,Bottom,23.75,131.8,0,Unchanged: contact c = typewriter pin 23-c

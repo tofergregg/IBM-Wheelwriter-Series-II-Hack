@@ -229,7 +229,7 @@ static void handle_command(char *line) {
                ww_rpc_kbd_mode() != WW_KBD_OFF ? " (usbkbd mode overrides it)" : "");
     } else if (strncmp(line, "usbkbd", 6) == 0 && (line[6] == 0 || line[6] == ' ')) {
         /* usbkbd off|full|half: type the typewriter's keys into the computer
-         * as a USB keyboard (also Code+1 / Code+2 on the typewriter). */
+         * as a USB keyboard (also Code+3 / Code+2 on the typewriter). */
         /* usbkbd code cmd|ctrl: what Code+key sends (Command or Control). */
         if (line[6] == ' ') {
             const char *a = line + 7;

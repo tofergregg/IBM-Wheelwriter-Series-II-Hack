@@ -1,0 +1,34 @@
+WHEELWRITER INTERFACE REV D - FINAL VALIDATION
+
+PASS: schematic ERC0 errors /0 warnings.
+PASS: full PCB DRC0 violations /0 unconnected items /0 schematic parity issues.
+PASS: all336 assigned pads match the circuit manifest across65 footprints.
+PASS: all component pad/net tables also match the final working Rev C source.
+PASS:97x136mm outline; approved J1/J2 positions;37.75mm contact spacing.
+PASS: every component hole/via matches the exported drill file:392 plated hits.
+PASS: solder-mask flashes match source; default stencil167 apertures match source.
+PASS: two copper layers;1673 track segments /237 vias; no DRC exclusions.
+
+Validation engine: KiCad CLI10.0.8. Delivered schematic/PCB/library files use
+KiCad8 formats; the converted board was reopened and checked by that CLI.
+A separate KiCad8 executable was unavailable for a version8 runtime check.
+
+Track minimum0.15mm; clearance minimum0.15mm; power preferred0.5mm;
+via0.6/0.3mm; copper-to-edge minimum0.5mm; hole clearance minimum0.25mm.
+Use standard1oz copper on a two-layer1.6mm board.
+Solid zone connections: J1-2, U1-3, U1-8, U1-13, U1-28, U1-38, TP9-2.
+DNP U6,C9,C10,D2,R29 remain on the PCB but are excluded from the stencil.
+
+R10 fitted0ohms. IRQ5_N hardwired to Q1 through R10; J6 pins5/6 are probes.
+J1 right / J2 left in top view;44 contact assignments and pin ordering unchanged.
+50mm same-side TypeA cables; the old178mm purchasing CSV is omitted.
+
+Reports include the exact ERC ignored informational categories and all DRC
+results. Electrical checks validate connections and geometry; they do not
+establish real hardware timing or mechanical cable-bend clearance.
+The final PCB/assembly and schematic PDFs were rendered and visually reviewed.
+Source layout and manufacturing exports are hashed in SHA256SUMS.txt.
+
+2026-12-29: J2 TW1 moved to local(55.6,127.0)mm; schematic title date
+updated to2026-12-29. ERC/DRC and manufacturing-export audit pass again.
+Refreshed front silkscreen Gerber, schematic PDF, board review and ZIPs.

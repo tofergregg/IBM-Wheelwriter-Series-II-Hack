@@ -29,7 +29,7 @@
 ; (AX=2000h), so the typewriter does not act on it. Keys listed in the hotkey
 ; table at 8000:7E71 (four AL, key-code byte pairs, key code without the
 ; release bit; FFh never matches) are always swallowed that way: the board
-; uses them for its own commands (Code+1, Code+2: USB keyboard mode). When
+; uses them for its own commands (Code+3, Code+2: USB keyboard mode). When
 ; bit 1 of 8000:7E70 is set (USB keyboard mode), every Code combination
 ; (AL=1Bh) is swallowed, so Code belongs to the computer.
 ; AL is the key's character code, BH the raw key code (bit 7 = release).

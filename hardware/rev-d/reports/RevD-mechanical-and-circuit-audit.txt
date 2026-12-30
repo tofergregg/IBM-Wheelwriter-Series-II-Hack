@@ -1,0 +1,11 @@
+PASS - REV D MECHANICAL AND CIRCUIT AUDIT
+Actual PCB: 97 x 136 mm bounding outline with antenna/USB notches.
+H1: local(7.80,4.00) mm, unchanged physical screw alignment.
+J1/JP1 RIGHT: contact1 local(61.50,131.80) mm, rotation0.
+J2/JP2 LEFT: contact1 local(23.75,131.80) mm, rotation0.
+Corresponding-contact spacing37.75mm.
+All44 contact-to-signal mappings and physical pad numbering/geometry unchanged.
+ALL component pad-to-net tables identical to final Rev C, including hardwired IRQ.
+All other parts shifted3.8mm in X only, retaining original screw-relative positions.
+R10 fitted0ohms; R13/R16 remain100ohms; J6 pins5/6 share IRQ5_N.
+No DRC exclusions. ERC/DRC zero; exports checked separately.

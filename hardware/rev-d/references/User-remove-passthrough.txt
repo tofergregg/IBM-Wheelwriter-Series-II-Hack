@@ -1,0 +1,6 @@
+User authorization after the connector-position correction:
+"If it is easier to route the 2-layer version without J3 and J4, we do not
+need those connectors."
+
+The final design uses that option: J3/J4 are removed; J1/J2 are retained
+with their approved positions and contact assignments. The board is2-layer.

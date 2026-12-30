@@ -1,0 +1,23 @@
+Physical Molex contact,Typewriter pin,J1 net,J2 net,J1 side (top view),J2 side (top view)
+1,22,JP1_22,A13,Right,Left
+2,21,GND,A12,Right,Left
+3,20,A15,A11,Right,Left
+4,19,A16,A10,Right,Left
+5,18,A17,A9,Right,Left
+6,17,A18,A8,Right,Left
+7,16,A19,GND,Right,Left
+8,15,GND,AD7,Right,Left
+9,14,BUSCLK,AD6,Right,Left
+10,13,WR_N,AD5,Right,Left
+11,12,IO_M,AD4,Right,Left
+12,11,RESET_N,GND,Right,Left
+13,10,JP1_10,AD3,Right,Left
+14,9,JP1_9,AD2,Right,Left
+15,8,IRQ5_N,AD1,Right,Left
+16,7,JP1_7,AD0,Right,Left
+17,6,GND,+5V_BUS,Right,Left
+18,5,ALE2,JP2_5,Right,Left
+19,4,GND,GND,Right,Left
+20,3,ALE,JP2_3,Right,Left
+21,2,GND,+5V_BUS,Right,Left
+22,1,A14,JP2_1,Right,Left

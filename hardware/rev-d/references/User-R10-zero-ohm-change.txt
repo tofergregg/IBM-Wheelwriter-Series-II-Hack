@@ -1,0 +1,6 @@
+2026-12-14 user instruction:
+Change R10, Q1 drain resistor on IRQ5_N through the J6 shunt, from100ohms
+to a fitted0ohm1206 link (Yageo RC1206JR-070RL). Retain its footprint.
+Working RevB bodge has no drain resistor and the pull-up is unknown, so
+100ohms risks an asserted level above0.8V. R13/R16 remain100ohms.
+Update schematic/BOM/design notes and rerun ERC/DRC; stencil only if affected.

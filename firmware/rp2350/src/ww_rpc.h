@@ -45,7 +45,7 @@ void ww_rpc_set_halfduplex(bool on);
 bool ww_rpc_halfduplex(void);
 
 /* USB keyboard mode: typewriter keys are also typed into the computer over
- * USB. Code+1 turns on full duplex (the typewriter types too) and Code+2 half
+ * USB. Code+3 turns on full duplex (the typewriter types too) and Code+2 half
  * duplex (it does not); the same combination again turns the mode off. In
  * the mode, Code+key is Command+key, Code+7/8/9 latch Control/Option/Command
  * for the next key, Code+0 makes the next key an F-key, and the typewriter's

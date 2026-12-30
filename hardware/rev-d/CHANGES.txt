@@ -1,0 +1,14 @@
+REV D CHANGES FROM WORKING REV C
+-Approved97x136mm bounding envelope, with existing antenna/USB cutouts.
+-H1 local(7.8,4)mm; physical mounting registration retained.
+-J1 contact1(61.50,131.80), J2 contact1(23.75,131.80)mm.
+-37.75mm matching-pin spacing; top-view J1 RIGHT and J2 LEFT.
+-Connector entry edges24.25mm from original card entry edges;50mm cables.
+-All44 contact assignments and the entire tested circuit retained.
+-R10=0ohms; IRQ5_N hardwired; J6 pins5/6 probe access retained.
+-R13/R16 remain100ohms; no IRQ shunt, no J3/J4.
+-Connector routing and ground pours updated for the approved placement.
+-Manufacturing, stencil, map and validation files refreshed for Rev D.
+
+2026-12-29: J2 TW1 label moved to local(55.6,127.0)mm, right of contact22.
+Schematic title date and heading updated to2026-12-29; silkscreen/previews refreshed.
